@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Детальный отчёт по диалогу с клиентом</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm;
+      @bottom-right {
+        content: "Стр. " counter(page) " из " counter(pages);
+        color: #94a3b8;
+        font-size: 9px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #0f172a;
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.48;
+      background: #ffffff;
+    }
+
+    .cover {
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      border-radius: 18px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb 58%, #38bdf8);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.16;
+    }
+
+    .meta {
+      margin-top: 12px;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .section {
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: 1px solid #dbe3ef;
+      border-radius: 14px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .section.tint {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: #1e3a8a;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 7px;
+      color: #334155;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .facts {
+      width: 100%;
+      margin: 0 0 12px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .facts th,
+    .facts td {
+      padding: 9px 10px;
+      border: 1px solid #dbe3ef;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    .facts th {
+      width: 23%;
+      color: #475569;
+      font-size: 10px;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f8fafc;
+    }
+
+    .facts td {
+      width: 27%;
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .highlight {
+      padding: 12px 14px;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .columns {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 10px 0;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .columns td {
+      width: 50%;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      vertical-align: top;
+      background: #f8fafc;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .action-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .action-table th,
+    .action-table td {
+      padding: 9px;
+      border: 1px solid #dbe3ef;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    .action-table th {
+      color: #475569;
+      font-size: 10px;
+      text-transform: uppercase;
+      background: #f8fafc;
+    }
+
+    .message {
+      padding: 12px 14px;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      background: #f0f9ff;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      color: #64748b;
+      font-size: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <p class="eyebrow">AI Client Report Generator</p>
+    <h1>Детальный отчёт по диалогу с клиентом</h1>
+    <div class="meta">Сформировано: {{ generated_at }}</div>
+  </section>
+
+  <table class="facts">
+    <tr>
+      <th>Клиент</th>
+      <td>{{ report.client_name }}</td>
+      <th>Компания</th>
+      <td>{{ report.client_company }}</td>
+    </tr>
+    <tr>
+      <th>Тема</th>
+      <td>{{ report.topic }}</td>
+      <th>Стадия решения</th>
+      <td>{{ report.decision_stage }}</td>
+    </tr>
+    <tr>
+      <th>Настроение</th>
+      <td>{{ report.mood }}</td>
+      <th>Срочность</th>
+      <td>{{ report.urgency }}</td>
+    </tr>
+    <tr>
+      <th>Бюджет</th>
+      <td>{{ report.budget }}</td>
+      <th>Кодовое имя</th>
+      <td>{{ report.project_name }}</td>
+    </tr>
+  </table>
+
+  <section class="section tint">
+    <h2>Краткое резюме</h2>
+    <p class="highlight">{{ report.summary }}</p>
+  </section>
+
+  <section class="section">
+    <h2>Главный запрос</h2>
+    <p class="highlight">{{ report.main_request }}</p>
+  </section>
+
+  <section class="section">
+    <h2>Финальное техническое задание</h2>
+    <ul>
+      {% for item in report.technical_spec %}
+        <li>{{ item }}</li>
+      {% else %}
+        <li>Не указано</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Состав прототипа и границы работ</h2>
+    <table class="columns">
+      <tr>
+        <td>
+          <h3>Что должно быть передано</h3>
+          <ul>
+            {% for item in report.deliverables %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <h3>Что исключено или упрощено</h3>
+          <ul>
+            {% for item in report.excluded_scope %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Отложенные функции и эксплуатация</h2>
+    <table class="columns">
+      <tr>
+        <td>
+          <h3>Будущие этапы</h3>
+          <ul>
+            {% for item in report.deferred_scope %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <h3>Хостинг и эксплуатация</h3>
+          <ul>
+            {% for item in report.operating_terms %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Коммерческие условия, сроки и приёмка</h2>
+    <table class="columns">
+      <tr>
+        <td>
+          <h3>Стоимость и оплата</h3>
+          <ul>
+            {% for item in report.commercial_terms %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <h3>Сроки</h3>
+          <ul>
+            {% for item in report.timeline_terms %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Релиз и санкции</h2>
+    <ul>
+      {% for item in report.release_terms %}
+        <li>{{ item }}</li>
+      {% else %}
+        <li>Не указано</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Обязательства сторон и поддержка</h2>
+    <table class="columns">
+      <tr>
+        <td>
+          <h3>Обязательства клиента</h3>
+          <ul>
+            {% for item in report.client_commitments %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <h3>Поддержка после сдачи</h3>
+          <ul>
+            {% for item in report.support_terms %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Критерии приёмки</h2>
+    <ul>
+      {% for item in report.acceptance_criteria %}
+        <li>{{ item }}</li>
+      {% else %}
+        <li>Не указано</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Потребности и боли клиента</h2>
+    <table class="columns">
+      <tr>
+        <td>
+          <h3>Потребности</h3>
+          <ul>
+            {% for item in report.needs %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <h3>Боли и ограничения</h3>
+          <ul>
+            {% for item in report.pain_points %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Коммерческий анализ</h2>
+    <table class="columns">
+      <tr>
+        <td>
+          <h3>Возражения</h3>
+          <ul>
+            {% for item in report.objections %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <h3>Возможности</h3>
+          <ul>
+            {% for item in report.opportunities %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Факты и риски</h2>
+    <table class="columns">
+      <tr>
+        <td>
+          <h3>Ключевые факты</h3>
+          <ul>
+            {% for item in report.key_facts %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+        <td>
+          <h3>Риски</h3>
+          <ul>
+            {% for item in report.risks %}
+              <li>{{ item }}</li>
+            {% else %}
+              <li>Не указано</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Следующие шаги</h2>
+    <p class="highlight">{{ report.next_steps }}</p>
+  </section>
+
+  <section class="section">
+    <h2>План действий</h2>
+    <table class="action-table">
+      <thead>
+        <tr>
+          <th style="width: 52%;">Задача</th>
+          <th style="width: 23%;">Ответственный</th>
+          <th style="width: 25%;">Срок</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in report.action_items %}
+          <tr>
+            <td>{{ item.task }}</td>
+            <td>{{ item.owner }}</td>
+            <td>{{ item.deadline }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td>Не указано</td>
+            <td>Менеджер</td>
+            <td>Не указано</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Готовое follow-up сообщение</h2>
+    <div class="message">{{ report.follow_up_message }}</div>
+  </section>
+
+  <section class="section">
+    <h2>Рекомендации менеджеру</h2>
+    <p>{{ report.manager_notes }}</p>
+  </section>
+
+  <section class="footer">
+    Отчёт создан автоматически на основе транскрибации диалога. Перед отправкой клиенту проверьте факты,
+    даты, сумму бюджета и формулировки коммерческого предложения.
+  </section>
+</body>
+</html>
